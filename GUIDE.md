@@ -53,7 +53,7 @@ copy .env.example .env
 
 | Variable | Description |
 |----------|-------------|
-| `BASE_URL` | SimpleMDG SIT URL (e.g. `https://s4-sit-simplemdg-web.cfapps.br10.hana.ondemand.com`) |
+| `BASE_URL` | SimpleMDG SIT URL (e.g. `https://your-sit-instance.simplemdg.cfapps.region.hana.ondemand.com`) |
 | `SAP_USER` | Requestor username (email format for SAP IAS) |
 | `SAP_PASS` | Requestor password |
 | `ADMIN_USER` | Admin username |

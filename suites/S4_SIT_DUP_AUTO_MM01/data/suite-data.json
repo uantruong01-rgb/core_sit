@@ -2,7 +2,6 @@
   "suite": "S4_QAS_DUP_AUTO_MM01",
   "description": "SimpleMDG S4 QAS - Product (Material) Duplication Check Test Suite",
   "environment": "QAS",
-  "baseUrl": "https://s4-sit-simplemdg-web.cfapps.br10.hana.ondemand.com",
 
   "templates": {
     "DUP_AUTO_MM01": {

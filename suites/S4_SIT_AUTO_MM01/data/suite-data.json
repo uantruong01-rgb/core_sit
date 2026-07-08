@@ -2,7 +2,6 @@
   "suite": "S4_SIT_AUTO_MM01",
   "description": "SimpleMDG S4 SIT - Product (Material) Automated Test Suite",
   "environment": "SIT",
-  "baseUrl": "https://s4-sit-simplemdg-web.cfapps.br10.hana.ondemand.com",
 
   "templates": {
     "AUTO_MM01": {

@@ -8,7 +8,7 @@ export class AdminPage extends BasePage {
     super(page);
   }
 
-  private BASE_URL = process.env.BASE_URL || 'https://smdg-s4-qas-simplemdg-web.cfapps.br10.hana.ondemand.com';
+  private BASE_URL = process.env.BASE_URL || '';
   private ADMIN_URL = `${this.BASE_URL}/admin/index.html`;
 
   async gotoProcessDesigner(): Promise<void> {
