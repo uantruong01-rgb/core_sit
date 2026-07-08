@@ -1,0 +1,229 @@
+{
+  "suite": "S4_SIT_AUTO_MM01",
+  "description": "SimpleMDG S4 SIT - Product (Material) Automated Test Suite",
+  "environment": "SIT",
+  "baseUrl": "https://s4-sit-simplemdg-web.cfapps.br10.hana.ondemand.com",
+
+  "templates": {
+    "AUTO_MM01": {
+      "key": "6e666348-ff4a-4088-8287-274a92ab326c",
+      "name": "AUTO_MM01",
+      "description": "Standard Template To Create a Product - Use for Automation Testing Only",
+      "objectType": "Product"
+    }
+  },
+
+  "sourceCRs": {
+    "default": "CR0000011760"
+  },
+
+  "comments": {
+    "requestorSubmit": "Automation: Requestor has submitted this request",
+    "approverApprove": "Automation: Approver has approved this request",
+    "approverReject": "Automation: Approver has rejected this request - please review",
+    "approverRework": "Automation: Approver has reworked this request to Requestor",
+    "stewardActivate": "Automation: Steward has activated this request"
+  },
+
+  "testData": {
+    "e2e-mm-01": {
+      "description": "Playwright_E2E MM01 -01- Copy CR → Approve → Steward Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "E2E: Copy CR from CR0000011760 - Submit to Activated",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-02": {
+      "description": "Playwright_E2E MM01 -02- Copy CR → Approve → Steward Activate (multi-context)",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "E2E: Copy existing CR - session isolation per role",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-03": {
+      "description": "Playwright_E2E MM01 -03- Copy CR → Approver Reject (multi-context)",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "E2E: Verify rejection flow - approver rejects CR",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterReject": "REJECTED"
+      }
+    },
+
+    "e2e-mm-04": {
+      "description": "Playwright_E2E MM01 -04- Copy CR → Approve → Steward Reject",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "Copy CR - Approver approves - Steward rejects",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "afterReject": "REJECTED"
+      }
+    },
+
+    "e2e-mm-05": {
+      "description": "Playwright_E2E MM01 -05- Copy CR → Approve → Steward Rework → Requestor Cancel",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "Copy CR - Approver approves - Steward rework - Requestor cancels",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "afterRework": "REWORK",
+        "afterCancel": "CANCELLED"
+      }
+    },
+
+    "e2e-mm-06": {
+      "description": "Playwright_E2E MM01 -06- Copy CR → Approve → Steward Rework → Approver Reject",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "Copy CR - Approver approves - Steward rework to Approver - Approver rejects",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "afterRework": "REWORK",
+        "afterReject": "REJECTED"
+      }
+    },
+
+    "e2e-mm-07": {
+      "description": "Playwright_E2E MM01 -07- Copy CR → Approver Rework → Resubmit → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "Copy CR - Approver rework to Requestor - Requestor resubmit - Approve - Steward activate",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterRework": "REWORK",
+        "afterResubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-08": {
+      "description": "Playwright_E2E MM01 -08- Copy CR → Approver edits data + priority → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "Copy CR - Approver edits data - changes priority - Steward activate",
+      "editData": {
+        "priority": "MEDIUM",
+        "languageDescription": "AT Testing Approver Edit",
+        "basicTextLanguage": "Approver update CR Long text"
+      },
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-09": {
+      "description": "Playwright_E2E MM01 -09- Copy CR → Approve → Steward changes priority → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "Copy CR - Approver approves - Steward changes priority to CRITICAL - Activate",
+      "stewardChangePriority": {
+        "priority": "CRITICAL",
+        "reason": "Steward change priority"
+      },
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-10": {
+      "description": "Playwright_E2E MM01 -10- Copy from onpremise master data → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "AUTO_MM01",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "Copy from onpremise master data - Product",
+      "masterDataProduct": "91526",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-11": {
+      "description": "Playwright_E2E MM01 -11- Copy CR → Save Draft → Reopen → Submit → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "E2E: Copy CR - save draft - reopen - submit - approve - activate",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-12": {
+      "description": "Playwright_E2E MM01 -12- Admin config auto-approve + auto-activate → Submit → Verify ACTIVATED",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "E2E: Admin enables system approve + system activate - fully automated flow",
+      "accessSequence": "AUTOMM",
+      "conditionType": "AUTOMM01",
+      "expectedStatuses": {
+        "afterSubmit": "ACTIVATED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "e2e-mm-13": {
+      "description": "Playwright_E2E MM01 -13- Multi-level approver (2 levels): Approver1 → Approver2 → Steward Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "AT Testing create new OT ",
+      "notes": "E2E Automation Test for SimpleMDG CORE version 1.7.0",
+      "approverKey": "AUTOMM01B",
+      "accessSequence": "AUTOA01",
+      "conditionType": "AUTOMM01",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterApprover1": "SUBMITTED",
+        "afterApprover2": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    }
+  }
+}

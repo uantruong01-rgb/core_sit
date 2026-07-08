@@ -1,0 +1,259 @@
+{
+  "suite": "S4_QAS_DUP_AUTO_MM01",
+  "description": "SimpleMDG S4 QAS - Product (Material) Duplication Check Test Suite",
+  "environment": "QAS",
+  "baseUrl": "https://s4-sit-simplemdg-web.cfapps.br10.hana.ondemand.com",
+
+  "templates": {
+    "DUP_AUTO_MM01": {
+      "key": "6e666348-ff4a-4088-8287-274a92ab326c",
+      "name": "DUP_AUTO_MM01",
+      "description": "Template with Duplication Check - Product Object Type - Use for Automation Testing Only",
+      "objectType": "Product"
+    }
+  },
+
+  "sourceCRs": {
+    "default": "CR0000010665"
+  },
+
+  "comments": {
+    "requestorSubmit": "Automation: Requestor has submitted this request",
+    "approverApprove": "Automation: Approver has approved this request",
+    "approverReject": "Automation: Approver has rejected this request - please review",
+    "approverRework": "Automation: Approver has reworked this request to Requestor",
+    "stewardActivate": "Automation: Steward has activated this request",
+    "stewardReworkToApprover": "Automation: Steward reworks this request to approver",
+    "requestorAcceptDuplication": "Automation: Requestor accepts duplication check",
+    "approverAcceptDuplication": "Automation: Approver accepts duplication check",
+    "stewardAcceptDuplication": "Automation: Steward accepts duplication check"
+  },
+
+  "testData": {
+    "dup-e2e-mm-01": {
+      "description": "Playwright_DUP_E2E MM01 -01- Copy CR → Duplication Check → Approve → Steward Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "E2E: Copy CR from CR0000017256 with duplication check at all phases",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-02": {
+      "description": "Playwright_DUP_E2E MM01 -02- Copy CR → Dup Check at Req/Appr/Stwd → Full flow",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Verify duplication check triggers at all 3 phases: Requestor submit, Approver approve, Steward activate",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-03": {
+      "description": "Playwright_DUP_E2E MM01 -03- Copy CR → Duplication Check → Approver Reject",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "E2E: Copy CR with duplication check - verify rejection flow",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterReject": "REJECTED"
+      }
+    },
+
+    "dup-e2e-mm-04": {
+      "description": "Playwright_DUP_E2E MM01 -04- Copy CR → Duplication Check → Approve → Steward Reject",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy CR with duplication check - Approver approves - Steward rejects",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "afterReject": "REJECTED"
+      }
+    },
+
+    "dup-e2e-mm-05": {
+      "description": "Playwright_DUP_E2E MM01 -05- Copy CR → Duplication Check → Approve → Steward Rework → Requestor Cancel",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy CR with duplication check - Steward rework - Requestor cancels",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "afterRework": "REWORK",
+        "afterCancel": "CANCELLED"
+      }
+    },
+
+    "dup-e2e-mm-06": {
+      "description": "Playwright_DUP_E2E MM01 -06- Copy CR → Duplication Check → Approve → Steward Rework → Approver Reject",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy CR with duplication check - Steward rework to Approver - Approver rejects",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "afterRework": "REWORK",
+        "afterReject": "REJECTED"
+      }
+    },
+
+    "dup-e2e-mm-07": {
+      "description": "Playwright_DUP_E2E MM01 -07- Copy CR → Duplication Check → Approver Rework → Resubmit → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy CR with duplication check - Approver rework to Requestor - Resubmit - Approve - Activate",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterRework": "REWORK",
+        "afterResubmit": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-08": {
+      "description": "Playwright_DUP_E2E MM01 -08- Copy CR → Duplication Check → Approver Edits Data → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy CR with duplication check - Approver edits data - changes priority - Steward activate",
+      "editData": {
+        "priority": "MEDIUM",
+        "languageDescription": "AT Testing Approver Edit",
+        "basicTextLanguage": "Approver update CR Long text for Testing"
+      },
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-09": {
+      "description": "Playwright_DUP_E2E MM01 -09- Copy CR → Duplication Check → Approve → Steward Changes Priority → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy CR with duplication check - Steward changes priority to CRITICAL - Activate",
+      "stewardChangePriority": {
+        "priority": "CRITICAL",
+        "reason": "Steward change priority"
+      },
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-10": {
+      "description": "Playwright_DUP_E2E MM01 -10- Copy from Master Data → Duplication Check → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "DUP_AUTO_MM01",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy from onpremise master data with duplication check - Product",
+      "masterDataProduct": "91526",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-11": {
+      "description": "Playwright_DUP_E2E MM01 -11- Copy CR → Save Draft → Resubmit → Duplication Check → Approve → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "Copy CR - save draft - reopen - submit with duplication check - approve - activate",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-12": {
+      "description": "Playwright_DUP_E2E MM01 -12- Admin config auto-approve + auto-activate → Submit → Dup Check → Verify ACTIVATED",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "E2E: Admin enables system approve + system activate - fully automated flow with duplication check",
+      "accessSequence": "AUTOMM",
+      "conditionType": "AUTOA01",
+      "expectedStatuses": {
+        "afterSubmit": "ACTIVATED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprove": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    },
+
+    "dup-e2e-mm-13": {
+      "description": "Playwright_DUP_E2E MM01 -13- Multi-level approver (2 levels) → Duplication Check → Activate",
+      "priority": "LOW",
+      "reason": "New Product",
+      "templateName": "New Product",
+      "languageDescriptionPrefix": "Create New Finish Product",
+      "notes": "E2E: Admin configures 2 approvers - both must approve before steward activation with duplication check",
+      "approverKey": "AUTOMM01B",
+      "accessSequence": "AUTOMM",
+      "conditionType": "AUTOA01",
+      "expectedStatuses": {
+        "afterSubmit": "SUBMITTED",
+        "afterDuplicationCheck": "DUPLICATE",
+        "afterAcceptDuplication": "SUBMITTED",
+        "afterApprover1": "SUBMITTED",
+        "afterApprover2": "APPROVED",
+        "activationStatus": "ACTIVATED"
+      }
+    }
+  }
+}
